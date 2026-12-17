@@ -125,7 +125,7 @@ def build_revision_plan(feedback: str, current_round: int = 0) -> dict:
             items.append({"dim": dim, "target": "全篇", "action": action,
                           "signals": signals, "note": ""})
     if not items:
-        items.append({"dim": "fit", "target": "全篇", "action": "revise",
+        items.append({"dim": "fit", "target": "全篇", "action": action,
                       "signals": [], "note": "未命中已知维度，按整体契合度复核。"})
 
     return {
