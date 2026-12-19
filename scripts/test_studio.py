@@ -181,7 +181,10 @@ class TestStudioBlackBoxCLI(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(proc.returncode, 0)
         data = json.loads(proc.stdout)
-        self.assertEqual(data["version"], "2.0.0")
+        # 版本号以状态文件为准动态对照，不钉死具体字面量：
+        # self_update 递增版本后该断言仍跟随当前版本，避免门禁回滚。
+        expected_version = skill_self_update._load_state()["version"]
+        self.assertEqual(data["version"], expected_version)
         self.assertIn("references/script-playbook.md", data["writable_targets"])
 
 
